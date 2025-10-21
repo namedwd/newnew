@@ -1,0 +1,22 @@
+// App.jsx의 return 문 앞에 이 코드 추가!
+
+// Line 650 근처 찾기:
+// return (
+//   <div className="App">
+
+// 이렇게 변경:
+
+  return (
+    <>
+      <Toaster position="top-center" />
+      
+      {showContinueDialog && savedProgress && (
+        <ContinueDialog
+          progress={savedProgress.progress_percent}
+          onContinue={handleContinue}
+          onStartNew={handleStartNew}
+        />
+      )}
+      
+      <div className="App">
+        {/* 기존 내용 그대로 */}

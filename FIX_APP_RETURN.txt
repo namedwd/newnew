@@ -1,0 +1,52 @@
+/**
+ * App.jsx 수정 방법
+ * 
+ * 파일 끝부분 (line ~730 근처) 찾기:
+ */
+
+// ========== 기존 코드 ==========
+      </div>
+    </div>
+  )
+}
+
+export default App
+
+
+// ========== 변경 후 ==========
+      </div>
+    </div>
+  </>  // ← 여기 변경!
+)
+}
+
+export default App
+
+
+// ========== 그리고 return ( 부분 찾기 (line ~250 근처) ==========
+
+// 기존:
+return (
+  <div className="App">
+
+
+// 변경:
+return (
+  <>
+    <Toaster position="top-center" />
+    
+    {showContinueDialog && savedProgress && (
+      <ContinueDialog
+        progress={savedProgress.progress_percent}
+        onContinue={handleContinue}
+        onStartNew={handleStartNew}
+      />
+    )}
+    
+    <div className="App">
+
+
+// ========== 요약 ==========
+// 1. return ( 다음에 <> 추가
+// 2. </div> 닫기 전에 </> 추가
+// 3. <Toaster />와 <ContinueDialog /> 추가
